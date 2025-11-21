@@ -9,7 +9,7 @@
 </div>
 
 ---
-
+##
 ## **Descripción general**
 
 Este proyectó básicamente implementa una versión inicial de lo que sería una tienda online utilizando Python y el paradigma tan conocido de la Programación Orientada a Objetos (POO) vista en la asignatura. La aplicación desarrollada funciona completamente en consola, eso sí, me gustaría destacar que su diseño está elaborado de forma que pueda evolucionar más adelante hacia lo que sería una API REST mediante FastAPI.
@@ -17,7 +17,7 @@ Este proyectó básicamente implementa una versión inicial de lo que sería una
 La idea principal de este proyecto es modelar los elementos básicos los cuales intervendrán en nuestra tienda digital, como pueden ser los productos, usuarios y pedidos. Además, al mismo tiempo, se introduce lo que sería una capa de servicios los cuales actuarían como un intermediario entre las distintas clases además de coordinar todas las distintas operaciones de nuestro sistema. Desde mi perspectiva, creo que esta forma de estructurarlo permite que el código sea además de bastante claro que también sea fácil de implementar.
 
 ---
-
+##
 ## **Estructura del proyecto**
 
 La aplicación como bien pidio el profesor, se organizo de manera modular para de ese modo poder facilitar la lectura y el mantenimiento:
@@ -95,7 +95,7 @@ La clase `Pedido` relaciona:
 Asimismo, calcula automáticamente el importe total de la compra además de mostrar un resumen detallado mediante su método `__str__()`.
 
 ---
-
+##
 ## **Servicios de la tienda**
 
 La clase `TiendaService` básicamente actúa como núcleo del sistema. Desde aquí se controlan todas las operaciones importantes y esenciales:
@@ -110,7 +110,7 @@ La clase `TiendaService` básicamente actúa como núcleo del sistema. Desde aqu
 Además, se encarga de descontar el stock correspondiente cada vez que se realiza una compra.
 
 ---
-
+##
 ## **Ejecución del programa**
 
 El archivo `main.py` muestra un ejemplo completo de lo que sería el funcionamiento:
