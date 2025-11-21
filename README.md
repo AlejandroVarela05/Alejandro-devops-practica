@@ -123,3 +123,74 @@ El archivo `main.py` muestra un ejemplo completo de lo que sería el funcionamie
 6. Se imprimen en consola el resultado de cada operación y el stock actualizado.
 
 ---
+
+<br>
+<br>
+
+
+<div align="center">
+↓
+</div>
+
+
+<br> 
+<br>
+
+---
+#
+# **Ejecución con Docker**
+
+Para completar definitivamente la práctica, lo que se ha hecho es incluir una imagen Docker la cual permite ejecutar la aplicación sin necesidad alguna de configurar Python manualmente en el sistema local. A continuación voy a comentar acerca de los distintos pasos que tendríais que seguir para la construcción y ejecución del contenedor.
+
+---
+
+## **Dockerfile**
+
+El proyecto contiene un archivo `Dockerfile` con los siguientes pasos principales:
+
+* Usa como base la imagen ligera `python:3.12-slim`.
+* Establece el directorio de trabajo del contenedor.
+* Copia el archivo `requirements.txt`.
+* Instala las dependencias necesarias.
+* Copia el código fuente completo al contenedor.
+* Concede permisos adecuados.
+* Define el comando final que ejecutará la aplicación (`main.py`).
+
+---
+
+## **Construcción de la imagen**
+
+Desde la carpeta raíz del proyecto, se debe ejecutar el siguiente comando para de esa forma poder construir la imagen Docker:
+
+```bash
+docker build -t tiendaonline:1.0 .
+```
+
+Este comando generará una imagen llamada `tiendaonline` con la etiqueta `1.0`.
+
+---
+
+## **Ejecución del contenedor**
+
+Una vez construida la imagen, la aplicación puede ejecutarse dentro de un contenedor utilizando:
+
+```bash
+docker run -it tiendaonline:1.0
+```
+
+Al hacerlo, se mostrará en consola el funcionamiento completo del sistema:
+
+* Productos creados
+* Usuarios registrados
+* Pedidos simulados
+* Stock actualizado
+
+Todo ello ejecutado dentro del entorno aislado del contenedor.
+
+---
+
+## **Notas adicionales**
+
+* El archivo `.dockerignore` evita copiar al contenedor archivos innecesarios como pueden ser cachés o entornos virtuales, haciendo la imagen más ligera y eficiente.
+* El proyecto se ha preparado de una forma la cual facilita su futura extensión hacia una API con FastAPI, tal como se solicita el profesor.
+---
